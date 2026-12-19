@@ -167,7 +167,7 @@ Show a live EOL status badge for any version you ship against:
 Lifecycle data comes from [endoflife.ai](https://endoflife.ai) — end-of-life
 dates for 800+ products, each labelled with its source on the site, with
 [EOL Risk Scores](https://endoflife.ai/risk-score) and an
-[API](https://endoflife.ai/api) (free key, 150 requests a day). Underlying community dates from
+[API](https://endoflife.ai/api) (free key, 50 requests a day). Underlying community dates from
 [endoflife.date](https://endoflife.date) (MIT).
 
 ## License
