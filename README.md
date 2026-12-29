@@ -12,7 +12,11 @@ scanner database, and an optional `api-key` input switches repo checks to the li
 - uses: endoflife-ai/eol-check@v1
 ```
 
-That's the whole integration. Useful? A star helps other teams find it. A fuller example:
+That's the whole integration. Useful? A star helps other teams find it.
+
+The same dates and EOL Risk Scores are available as an API, for inventories, dashboards and tickets. A free key takes one email address: [endoflife.ai/api](https://endoflife.ai/api?from=github-eol-check#free-key).
+
+A fuller example:
 
 ```yaml
 name: EOL gate
@@ -124,7 +128,7 @@ Keyless calls to api.endoflife.ai ended on 2026-11-16. This Action does not need
 a key: without one, repo-scan and `products` checks resolve from the public
 [scanner database](https://endoflife.ai/scanner-db.json), the same data and
 matching rules as SBOM mode, with no rate limit. To query the live API instead,
-add a key (free keys at [endoflife.ai/api](https://endoflife.ai/api#free-key)):
+add a key (free keys at [endoflife.ai/api](https://endoflife.ai/api?from=github-eol-check#free-key)):
 
 ```yaml
 - uses: endoflife-ai/eol-check@v1
