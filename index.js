@@ -18,7 +18,7 @@ const API = 'https://api.endoflife.ai/v1/status';
 // 3,000-component SBOM costs the same as a 3-component one.
 const SCANNER_DB = 'https://endoflife.ai/scanner-db.json';
 const UA = 'eol-check-action/1.3 (+https://github.com/endoflife-ai/eol-check)';
-const ACTION_VERSION = '1.3.0';
+const ACTION_VERSION = '1.4.1';
 
 const input = (name, dflt) => {
   const v = process.env['INPUT_' + name.replace(/ /g, '_').toUpperCase()];
@@ -491,7 +491,10 @@ function enrichDoc(doc, r, summary) {
     `Data: [endoflife.ai](https://endoflife.ai) · ${results.length} checked · ${eolCount} EOL · ${approaching} approaching` +
       (sbomComponents ? ` · SBOM: ${sbomComponents} components, ${sbomResults.length} tracked, ${sbomUnmatched.length} not tracked` : ''),
   ].join('\n');
-  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + '\n');
+  // Job summary only, and only when no api-key is set: one line on the API. It is never added to
+  // the `report` output, which workflows post into pull requests and issues.
+  const keyHint = apiKey ? '' : '\n\nThe same dates and EOL Risk Scores are available as an API for inventories, dashboards and tickets. A free key takes one email address: [endoflife.ai/api](https://endoflife.ai/api?from=github-eol-check-summary#free-key)';
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + keyHint + '\n');
   if (process.env.GITHUB_OUTPUT) {
     const out = [`eol-count=${eolCount}`, `approaching-count=${approaching}`, `checked-count=${results.length}`,
       `sbom-components=${sbomComponents}`, `unmatched-count=${sbomUnmatched.length}`,
